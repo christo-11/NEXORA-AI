@@ -1,0 +1,9 @@
+-r phase2.in
+fastapi>=0.119,<1
+uvicorn>=0.35,<1
+sqlalchemy>=2.0,<2.1
+pypdf>=6,<7
+openpyxl>=3.1,<4
+pillow>=12,<13
+httpx>=0.28,<0.29
+pytest>=8,<10

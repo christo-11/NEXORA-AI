@@ -1,0 +1,161 @@
+.app .mini canvas {
+  width: 32px;
+  height: 32px;
+}
+.app .talk canvas {
+  width: 110px;
+  height: 32px;
+}
+.talk select,
+.talk button {
+  font-size: 12px;
+  padding: 6px;
+}
+.talk button {
+  touch-action: none;
+  user-select: none;
+}
+.talk {
+  flex-wrap: wrap;
+}
+.camera-feed {
+  position: relative;
+  align-self: start;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #10121c;
+}
+.camera-feed video {
+  width: 100%;
+  max-height: none;
+  display: block;
+}
+.camera-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #a0a3b8;
+}
+.camera-empty svg {
+  width: 38px;
+  height: 38px;
+}
+.tracking {
+  position: absolute;
+  border: 2px solid #63eed0;
+  box-shadow: 0 0 4px #08081080;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.tracking span,
+.live-dot {
+  display: inline-flex;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #021a18;
+  background: #63eed0;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.vision-grid,
+.nx-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 228px;
+  gap: 18px;
+  margin: 18px 0;
+}
+.vision-grid section {
+  margin: 0;
+}
+.privacy label {
+  display: block;
+  margin: 14px 0;
+  line-height: 1.7;
+}
+.privacy label input:not([type="checkbox"]) {
+  width: 100%;
+  display: block;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  accent-color: var(--accent);
+  margin: 8px 0;
+}
+.route {
+  margin: 20px 0;
+}
+.route span {
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  font-size: 13px;
+  gap: 6px;
+}
+.studio {
+  white-space: normal;
+}
+.studio .review {
+  position: sticky;
+  bottom: 0;
+  background: var(--panel);
+  padding: 16px 0;
+}
+.studio .artboard {
+  width: 100%;
+  height: auto;
+  max-height: 58vh;
+  touch-action: none;
+  box-shadow: 0 10px 20px #0002;
+}
+.artboard g {
+  cursor: move;
+}
+.inspector {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+}
+.inspector label {
+  width: 47%;
+}
+.inspector input,
+.inspector select {
+  width: 100%;
+  margin: 3px 0;
+}
+@media (max-width: 800px) {
+  .vision-grid,
+  .nx-editor,
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+  .compose .row {
+    flex-wrap: wrap;
+  }
+  .row.center {
+    flex-wrap: wrap;
+  }
+}
+
+.vision-count {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  min-width: 10ch;
+  opacity: .85;
+}
+.camera-feed:has(.tracking) {
+  box-shadow: 0 0 0 2px #63eed080;
+}

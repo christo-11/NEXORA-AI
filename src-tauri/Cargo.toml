@@ -1,0 +1,20 @@
+[package]
+name = "nexora"
+version = "0.2.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-notification = "2"
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.release]
+opt-level = 1
+strip = true

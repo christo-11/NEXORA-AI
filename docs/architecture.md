@@ -1,0 +1,21 @@
+# Architecture and limits
+
+## Process and data boundaries
+
+Nexora.cmd starts backend/start.py. It binds an IPv4 loopback socket before opening Edge with a fresh token in a fragment. The React app clears the fragment and sends the token as a bearer header. Host and origin checks restrict the API. Assets, Inter font, icons and scripts are bundled. An internet connection is unnecessary for the basic installed workflow. A physical network disconnection was not tested.
+
+The launcher uses a standard browser profile. Session storage holds the token. The profile name, theme and model preference use local storage. Other processes running as the user may see launch arguments. This design does not defend against a compromised account, browser extension, malicious local service or database theft. Do not use it for secrets. Only run trusted local models. The model name filter alone cannot enforce local execution inside Ollama.
+
+FastAPI serves the production build and endpoints from backend/app/main.py. SQLAlchemy manages SQLite connections and transactions. Schema initialization is idempotent with user_version 2. There is no general migration framework. The default database is %LOCALAPPDATA%\Nexora\library.db. Set NEXORA_HOME in the environment before launch to change directories. Stop the service before copying the database. Originals, thumbnails, searchable text, cached vectors, activity, chat and workflows are local and unencrypted. File deletion clears the stored copy, search index and associated vector through triggers. Backups, chat excerpts, exports and browser downloads remain. Forensic erasure is not guaranteed.
+
+Pillow, pypdf and optional Tesseract parse inputs. Uploaded bytes never become command arguments. Parsing is not sandboxed. Use trusted files. The application does not monitor the filesystem. Ollama chat receives selected text as untrusted evidence and cannot execute tools. Streaming uses HTTP. Destructive actions require UI confirmation and an authenticated API request. Approval flags are client assertions, not independent authorization challenges.
+
+DeskPilot accepts a validated set of filtering, sorting and text-column options for XLSX. React Flow displays draggable nodes. Their positions are temporary and do not change execution. Teach from scratch resets the options and records choices in the current draft. Save persists a reusable template without the selected inputs. Execution reads stored copies, caps selections at 500, forces cells to text and logs generated rows. Cancel aborts the browser request. Server work may finish if already parsing, writing or committing. No rollback is implied.
+
+## Remaining work
+
+- No Cargo on the inspected machine. There is no Tauri build, native tray, global shortcut, mini window, signed package or verified installer. The Inno Setup script is an alternative packaging configuration. The launcher and fresh setup script have not been exercised interactively.
+- The React interface uses custom CSS, Zustand, Lucide, Markdown and React Flow. It does not implement the entire proposed component stack. Library and chat retrieval are not paginated. Test larger libraries before use.
+- No real Ollama, Tesseract, physical webcam, screen picker, model download, GPU or multilingual accuracy testing. The headless virtual webcam timed out before testing with an injected canvas stream. No automatic model acquisition, hardware recommendations, cloud providers, speech, object detection, visual embeddings, Qdrant, handwriting model or knowledge graph.
+- Search uses FTS5 with a few date and stop-word rules or opt-in Ollama text vectors in SQLite. There is no general intent parser. The chat page has one history and uses text excerpts. No automatic memory-to-action planning, LangGraph, full browser automation, general file operations, conditional workflow graph, pause or retries.
+- No app exclusions, timed capture sessions, secret filtering, encrypted vault, automatic retention, multi-user permissions or comprehensive audit system. The UI is a development preview. Production deployment requires privacy and dependency review, hardening, accessibility testing and real device validation.

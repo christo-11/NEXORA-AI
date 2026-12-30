@@ -1,0 +1,54 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node & frontend builds
+node_modules/
+dist/
+frontend/dist/
+
+# Rust / Tauri build artifacts & staged runtime
+target/
+src-tauri/target/
+src-tauri/gen/
+.native-runtime/
+native-build.log
+*.log
+
+# Credentials, secrets, and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets/
+
+# Local databases, private data, and user exports
+*.db*
+*.sqlite*
+.demo-data/
+*.xlsx
+*.zip
+
+# Model weights, caches, and test media fixtures
+models/
+*.onnx
+*.safetensors
+*.bin
+*.traineddata
+*.partial
+.cache/
+.huggingface/
+backend/tests/fixtures/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+.vscode/
+.idea/

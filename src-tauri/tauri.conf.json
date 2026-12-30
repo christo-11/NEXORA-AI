@@ -1,0 +1,21 @@
+{
+  "productName": "Nexora AI",
+  "version": "0.2.0",
+  "identifier": "local.nexora.desktop",
+  "build": {
+    "frontendDist": "../frontend/dist"
+  },
+  "app": {
+    "windows": []
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ]
+  }
+}
